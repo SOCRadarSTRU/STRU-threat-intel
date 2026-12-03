@@ -1,0 +1,70 @@
+2026-12-03 - KmeX Operation: IMSS Breach Exposes 280M+ Mexican Records
+
+Research URL: https://socradar.io/blog/kmex-operation-imss-breach-280m-mexican-record/
+
+Key Points:
+- Since September 2026, STRU has tracked KmeX, an intrusion operation that compromised or reached at least fourteen Mexican organizations (5 public sector, 9 private sector), including IMSS, RENAPO, INE, Secretaría de Bienestar, Quálitas, Auronix, Santander OneTrade, CAGSA, Caja Gonzalo Vega, Seguritech, Cervantech, Billpocket and ABG Camiones.
+- The operation ran two overlapping campaigns. The first (Sep 2026) was a supply chain compromise of the enterprise messaging provider Auronix through a QlikView server, with 190 QVD files exfiltrated. The second (Sep-Oct 2026) deployed the custom kx framework against multiple organizations.
+- Over 280 million records were exfiltrated from IMSS-linked systems: 260,608,734 SIPARE records, 9,693,494 RENAPO records (CURP, NSS, RFC), 11,813,818 RFC/SAT tax records, a 737 MB National Health Card dump and ~171 MB of SIARHE vaccination data. The actor also took 8,884 INE electoral mapping documents.
+- Initial access combined CVE-2019-2729 (Oracle WebLogic, Quálitas), CVE-2021-35464 (ForgeRock OpenAM, IMSS), a JMX MLet RCE on a GlassFish server (CGV) and likely FortiGate VPN credentials from the Belsen Group leak of January 2025.
+- kx is a custom Python/PowerShell post-exploitation framework with beaconing (kxbt), keylogging (kxkey), staging (kxstage), clipboard/screen capture, sniffing and credential harvesting. The mass deployment on Oct 12, 2026 left 25 beacons active at the same time. The comments in most scripts suggest, with low confidence, that AI may have been used to develop them.
+- The infrastructure is small and compartmentalized. N001 (162.35.188.56) hosts the C2, the exfiltration receivers and the open directory. N002 (162.35.188.166) hosts the Azazel panel, which deduplicates stolen identities by CURP, RFC, email and phone. A second Azazel/Lilith instance runs on 205.209.102.101.
+- The actor pivoted into IMSS through a Chisel reverse SOCKS5 tunnel (port 4690), used a SOCKS5 egress node in Mérida (200.9.184.249:3730) and checked target connectivity with oast.pro before launching exploits.
+- Several indicators suggest a Spanish-speaking developer (Spanish comments, "raíz" container id, handle "rodrigo"), and a node in Zapopan, MX was found. STRU considers them insufficient for geographic attribution or a state nexus. The victim profile is consistent with espionage but also with fraud, extortion or resale of access.
+
+IoCs
+
+IP Addresses:
+162.35.188[.]56
+162.35.188[.]166
+131.196.248[.]183
+149.88.22[.]167
+149.88.22[.]136
+85.203.21[.]5
+85.203.21[.]53
+205.209.102[.]101
+178.128.212[.]209
+
+Domains:
+lilith-baseofknowledge[.]com
+vps3532757[.]trouble-free[.]net
+oast[.]pro
+
+Hashes:
+f403daf32817f8627e991edc2737f34d
+3a67ee4b6a063e334d2121bfb118b0e2
+3bb8fa3fb099d59f84ebb567cc2a73e3
+1fbdfa846b926900f04ab138235e200c
+762b78675e6d4e57c49b63c5703e88ef
+9a673d9ea0edcdf2b4060bc862371ee1
+58b0b0d4ef3b2ce6e0b9bbd7490880e1
+b5a655d1a1e67494ae4772c788dee52c
+c7a13606349030759ee82b0adf9d6d58
+08f50e4d981fe1083fdb46a4b7c5c142
+8b60a2ba5b6a3a4a4d7b45a998a8d8fb
+ca32f0fbdc3c3c33658446cb8bc71d40
+f075fdc37e9403b2fba5e8ac985c6e2e
+09aac3c1a3c252a9f7d6b3053d4ff640
+960bfc5db27f2132f78504d8250a2023
+8951a725cfacaf9a71d6ae9192eb5899
+6074daf52c6ee51bf537e9f07c5c2f19
+c69fc4a550f389042a8988c655bb3f75
+cf0c340a9a91b9b5b132ddf91a36f848
+6ea5bdd301dcc5348019f7e8c1804c46
+4a6c59e7ab2c326df109f5d8bd547d15
+2e3ef07de4fdb5d724b2d58a58378748
+910be9e298c7b1fb63d311cc7563f470
+9d3008b9cc104a60c961451f0f2ac811
+7176b207baece0d6b1e4cf3944ffec66
+e0a1170bafe3348bcd9c7e72b849a5fe
+6c41de18cdade3e3ef673f7089eb03bd
+648658af4e85ff578d924c46542b10ab
+8af376667eb1d40e4ae60c1b26497825
+0770fb09877f8a6a873d32d411ca1b8f
+e0d5d82911c6389bd2de768e93cde0d0
+500f89b475a1c3bdc7c128d3311e5ded
+2502b28ee7cda7394c8ab61a0d90622c
+fb9fd72b50d34855fd26ef7a39d3a375
+12e04769f6d7cacf1d1675e52dbecaf4
+7a91005e46091239eb1392590e037a66
+c9f16fc94e8c8bb3a10f3e5d9ea60f0f
