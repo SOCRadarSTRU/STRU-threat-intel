@@ -1,0 +1,29 @@
+2026-12-10 - Contracon Ransomware Exposed: Affiliate Server Reveals Ties to The Gentlemen and Krybit
+
+Research URL: https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/
+
+Key Points:
+- Analysis of the dump revealed 316 cookie jars holding FortiGate administrator session tokens from historical successful logins for 238 devices spanning 27 countries, alongside 60 distinct FortiGate device configuration files. The vast majority (87%) of targeted gateways are located in Asia.
+- Out of the 60 exported FortiGate configuration files, 18 contain an active "Automatically Syncing" stitch designed to recreate a covert super_admin account; notably, 17 of these configurations were exported directly by that backdoor account.
+- 9 targets have verified intrusions: 6 suffered post-access network compromise and 3 have confirmed VPN access. Affected entities operate across Asia, Latin America, the Middle East, Europe and the United States within sectors including retail, manufacturing, aviation, business-process outsourcing, and agro-industry.
+- The Contracon encryptors are built upon The Gentlemen codebase. The ESXi locker is near-identical to a published Gentlemen sample, all 39 functions sit at the same addresses, 21 byte for byte and 17 with identical instructions that differ only in address operands, and the remaining differences are per-build settings such as the note name (README-CONTRACON.txt), brand marker, extension (.t3zkep), encryption key and ransom note. The Windows locker is a looser match: a newer build of the same Go codebase whose main function and 72% of its data tables match a Gentlemen sample, with features documented only for later Gentlemen builds.
+- A recorded command shows the Krybit uploader prepared against the domain controller's D: drive belonging to Main Place Mall, an entity later listed on the Krybit leak portal on 2026-10-24. Although Main Place Mall was published on Netrunner's site on 2026-10-02, demonstrating overlap at the victim level, no Netrunner tools were discovered within the workspace.
+- The operation is compartmentalized at the supply level:  a single affiliate integrated The Gentlemen's codebase, Krybit's data exfiltration mechanism and leak portal, and a Mora_001-style FortiGate backdoor under its distinct Contracon moniker.
+
+
+IoCs
+IP Addresses:
+185[.]103[.]164[.]75
+109[.]104[.]134[.]209
+65[.]108[.]233[.]211
+
+Domains:
+xucvxdjqazzq4ek5x5msbaekbdimkkztqqwrdvzq3gh236b5ajxdxrid[.]onion
+
+Hashes:
+470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d
+bb626ee6b8d82368f9e4cf08903d2b61d386303aa2ccf979140ce1c79268aac8
+d99b72010c75b7cd1d90faee08c330d84364e9a846cc9f6232941cef4162c288
+51589e0248f8362f2e5a99911ec6038e2551f6d5edc41b111a497258da6fffd0
+caa02afea04053865a394aa270cb44fac77d4e054ae9d0dd85d01e73541e0f3a
+14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8
